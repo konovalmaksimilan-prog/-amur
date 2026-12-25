@@ -217,13 +217,13 @@ namespace LarphopAccent
             }
             ImDrawList* draw = ImGui::GetWindowDrawList();
             const bool on = Index() == i;
-            const float radius = rowH * 0.5f;
+            const float rowRadius = rowH * 0.5f;
             if (on || hovered)
             {
                 const ImU32 plate = onDark
                     ? IM_COL32(255, 255, 255, on ? 36 : 16)
                     : IM_COL32(255, 255, 255, on ? 230 : 140);
-                draw->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + rowH), plate, radius);
+                draw->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + rowH), plate, rowRadius);
             }
             const Swatch& swatch = kSwatches[i];
             const ImU32 fill = IM_COL32(
