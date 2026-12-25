@@ -133,7 +133,7 @@ namespace LarphopAccent
     // Values are Apple's system background materials, not a pure black.
     inline ImVec4 MacWindow(bool dark)
     {
-        return dark ? ImVec4(0.110f, 0.110f, 0.118f, 1.0f) : ImVec4(0.961f, 0.961f, 0.969f, 1.0f);
+        return dark ? ImVec4(0.086f, 0.086f, 0.094f, 1.0f) : ImVec4(0.929f, 0.929f, 0.941f, 1.0f);
     }
 
     inline ImVec4 MacSidebar(bool dark)
@@ -143,7 +143,7 @@ namespace LarphopAccent
 
     inline ImVec4 MacCard(bool dark)
     {
-        return dark ? ImVec4(0.227f, 0.227f, 0.235f, 1.0f) : ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
+        return dark ? ImVec4(0.173f, 0.173f, 0.180f, 1.0f) : ImVec4(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
     inline ImVec4 MacInk(bool dark)
@@ -217,8 +217,14 @@ namespace LarphopAccent
             }
             ImDrawList* draw = ImGui::GetWindowDrawList();
             const bool on = Index() == i;
+            const float radius = rowH * 0.5f;
             if (on || hovered)
-                draw->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + rowH), U32(on ? 42 : 22), 8.0f);
+            {
+                const ImU32 plate = onDark
+                    ? IM_COL32(255, 255, 255, on ? 36 : 16)
+                    : IM_COL32(255, 255, 255, on ? 230 : 140);
+                draw->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + rowH), plate, radius);
+            }
             const Swatch& swatch = kSwatches[i];
             const ImU32 fill = IM_COL32(
                 static_cast<int>(swatch.r * 255.0f),

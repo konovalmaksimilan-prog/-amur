@@ -886,7 +886,7 @@ namespace
 
         const float padding = UiScale(7.0f);
         const float imageHeight = UiScale(76.0f);
-        const float cardRounding = UiScale(10.0f);
+        const float cardRounding = UiScale(16.0f);
 
         ImGui::InvisibleButton("##AssetCard", ImVec2(width, AssetCardHeight()));
 
@@ -905,42 +905,38 @@ namespace
         const ImVec2 max = ImGui::GetItemRectMax();
 
         const bool hasRarity = (rarityColor != 0 && rarity != SkinRarity::Default);
-        const ImVec4 accent = LarphopAccent::Vec();
+        const ImVec4 ink = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+        const bool lightUi = (ink.x + ink.y + ink.z) < 1.5f;
 
-        ImVec4 bg;
-
+        ImU32 fill = 0;
+        ImU32 borderCol = 0;
+        float borderThickness = 1.0f;
         if (selected)
         {
-            bg = accent;
-            bg.w = hovered ? 0.24f : 0.15f;
+            fill = lightUi ? IM_COL32(255, 255, 255, 255) : IM_COL32(255, 255, 255, 20);
+            borderCol = LarphopAccent::U32(lightUi ? 230 : 210);
+            borderThickness = 1.5f;
         }
         else if (hovered)
         {
-            bg = accent;
-            bg.w = 0.18f;
+            fill = lightUi ? IM_COL32(255, 255, 255, 255) : IM_COL32(255, 255, 255, 12);
+            borderCol = lightUi ? IM_COL32(0, 0, 0, 36) : IM_COL32(255, 255, 255, 46);
         }
         else
         {
-            bg = ImGui::GetStyleColorVec4(ImGuiCol_FrameBg);
-            bg.w *= 0.70f;
+            fill = lightUi ? IM_COL32(255, 255, 255, 235) : IM_COL32(255, 255, 255, 8);
+            borderCol = lightUi ? IM_COL32(0, 0, 0, 16) : IM_COL32(255, 255, 255, 16);
         }
 
-        draw->AddRectFilled(min, max, ImGui::GetColorU32(bg), cardRounding);
-
-        const ImU32 borderCol = (selected || hovered)
-            ? LarphopAccent::U32(selected ? 210 : 175)
-            : ImGui::GetColorU32(ImGuiCol_Border);
-        const float borderThickness = selected ? 1.5f : (hovered ? 1.35f : 1.0f);
-
-        if (selected || hovered)
+        if (lightUi && (selected || hovered))
         {
-            const float glow = UiScale(hovered ? 1.6f : 1.0f);
-            draw->AddRect(
-                ImVec2(min.x - glow, min.y - glow),
-                ImVec2(max.x + glow, max.y + glow),
-                LarphopAccent::U32(hovered ? 72 : 42), cardRounding + glow, 0, 1.4f);
+            draw->AddRectFilled(
+                ImVec2(min.x, min.y + UiScale(2.0f)),
+                ImVec2(max.x, max.y + UiScale(3.0f)),
+                IM_COL32(0, 0, 0, selected ? 20 : 10),
+                cardRounding);
         }
-
+        draw->AddRectFilled(min, max, fill, cardRounding);
         draw->AddRect(min, max, borderCol, cardRounding, 0, borderThickness);
 
         const ImVec2 imageMin(min.x + padding, min.y + padding);
@@ -979,12 +975,12 @@ namespace
 
         if (hovered)
         {
-            const ImVec4 ink = ImGui::GetStyleColorVec4(ImGuiCol_Text);
-            const bool lightUi = (ink.x + ink.y + ink.z) < 1.5f;
             const ImVec4 popupBg = lightUi
-                ? ImVec4(0.99f * 0.86f + accent.x * 0.14f, 0.98f * 0.86f + accent.y * 0.14f, 1.00f * 0.84f + accent.z * 0.16f, 0.98f)
+                ? ImVec4(1.0f, 1.0f, 1.0f, 0.98f)
                 : LarphopAccent::MacCard(true);
-            const ImVec4 popupBorder = ImVec4(accent.x, accent.y, accent.z, 0.90f);
+            const ImVec4 popupBorder = lightUi
+                ? ImVec4(0.0f, 0.0f, 0.0f, 0.08f)
+                : ImVec4(1.0f, 1.0f, 1.0f, 0.12f);
 
             ImGui::PushStyleColor(ImGuiCol_PopupBg, popupBg);
             ImGui::PushStyleColor(ImGuiCol_Border, popupBorder);
@@ -1047,8 +1043,16 @@ namespace
     void RenderSearchBox(const char* id, std::string& search, const char* hint)
     {
         ImGui::PushID(id);
+        const ImVec4 ink = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+        const bool light = (ink.x + ink.y + ink.z) < 1.5f;
+        ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, UiScale(11.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(UiScale(12.0f), UiScale(7.0f)));
+        ImGui::PushStyleColor(ImGuiCol_FrameBg, light ? ImVec4(0.898f, 0.898f, 0.918f, 1.0f) : ImVec4(1.0f, 1.0f, 1.0f, 0.08f));
+        ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, light ? ImVec4(0.84f, 0.84f, 0.86f, 1.0f) : ImVec4(1.0f, 1.0f, 1.0f, 0.12f));
         ImGui::SetNextItemWidth(-FLT_MIN);
         ImGui::InputTextWithHint("##Search", hint, &search);
+        ImGui::PopStyleColor(2);
+        ImGui::PopStyleVar(2);
         ImGui::PopID();
     }
 

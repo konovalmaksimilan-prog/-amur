@@ -204,23 +204,23 @@ static void ApplyAppleStyle(bool dark = true, bool colorsOnly = false)
 
     if (!colorsOnly)
     {
-        style.WindowRounding = 12.0f;
-        style.ChildRounding = 10.0f;
-        style.FrameRounding = 8.0f;
-        style.GrabRounding = 8.0f;
-        style.TabRounding = 8.0f;
-        style.ScrollbarRounding = 8.0f;
-        style.PopupRounding = 10.0f;
+        style.WindowRounding = 20.0f;
+        style.ChildRounding = 16.0f;
+        style.FrameRounding = 10.0f;
+        style.GrabRounding = 12.0f;
+        style.TabRounding = 10.0f;
+        style.ScrollbarRounding = 12.0f;
+        style.PopupRounding = 14.0f;
 
         style.WindowBorderSize = 1.0f;
         style.ChildBorderSize = 1.0f;
         style.FrameBorderSize = 0.0f;
 
-        style.WindowPadding = ImVec2(16.0f, 16.0f);
-        style.FramePadding = ImVec2(10.0f, 6.0f);
-        style.ItemSpacing = ImVec2(8.0f, 8.0f);
+        style.WindowPadding = ImVec2(18.0f, 16.0f);
+        style.FramePadding = ImVec2(12.0f, 7.0f);
+        style.ItemSpacing = ImVec2(10.0f, 8.0f);
         style.ItemInnerSpacing = ImVec2(8.0f, 4.0f);
-        style.ScrollbarSize = 8.0f;
+        style.ScrollbarSize = 6.0f;
     }
 
     ImVec4* c = style.Colors;
@@ -235,13 +235,13 @@ static void ApplyAppleStyle(bool dark = true, bool colorsOnly = false)
         c[ImGuiCol_WindowBg].w = kMenuGlassWindowLight;
         c[ImGuiCol_ChildBg] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
         c[ImGuiCol_PopupBg] = ImVec4(1.0f, 1.0f, 1.0f, 0.98f);
-        c[ImGuiCol_Border] = ImVec4(0.0f, 0.0f, 0.0f, 0.22f);
+        c[ImGuiCol_Border] = ImVec4(0.0f, 0.0f, 0.0f, 0.08f);
         c[ImGuiCol_BorderShadow] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-        c[ImGuiCol_Text] = ImVec4(0.05f, 0.05f, 0.06f, 1.0f);
-        c[ImGuiCol_TextDisabled] = ImVec4(0.29f, 0.29f, 0.32f, 1.0f);
-        c[ImGuiCol_FrameBg] = ImVec4(0.90f, 0.90f, 0.92f, 1.0f);
-        c[ImGuiCol_FrameBgHovered] = ImVec4(0.86f, 0.86f, 0.88f, 1.0f);
-        c[ImGuiCol_FrameBgActive] = ImVec4(accent.x, accent.y, accent.z, 0.18f);
+        c[ImGuiCol_Text] = ImVec4(0.11f, 0.11f, 0.12f, 1.0f);
+        c[ImGuiCol_TextDisabled] = ImVec4(0.43f, 0.43f, 0.45f, 1.0f);
+        c[ImGuiCol_FrameBg] = ImVec4(0.898f, 0.898f, 0.918f, 1.0f);
+        c[ImGuiCol_FrameBgHovered] = ImVec4(0.84f, 0.84f, 0.86f, 1.0f);
+        c[ImGuiCol_FrameBgActive] = ImVec4(accent.x, accent.y, accent.z, 0.16f);
         c[ImGuiCol_TitleBg] = LarphopAccent::MacWindow(false);
         c[ImGuiCol_TitleBgActive] = LarphopAccent::MacWindow(false);
         c[ImGuiCol_TitleBgCollapsed] = LarphopAccent::MacWindow(false);
@@ -254,8 +254,8 @@ static void ApplyAppleStyle(bool dark = true, bool colorsOnly = false)
         c[ImGuiCol_SliderGrab] = ImVec4(accent.x, accent.y, accent.z, 0.85f);
         c[ImGuiCol_SliderGrabActive] = accent;
         c[ImGuiCol_Button] = ImVec4(0.898f, 0.898f, 0.918f, 1.0f);
-        c[ImGuiCol_ButtonHovered] = ImVec4(0.82f, 0.82f, 0.85f, 1.0f);
-        c[ImGuiCol_ButtonActive] = ImVec4(accent.x, accent.y, accent.z, 0.22f);
+        c[ImGuiCol_ButtonHovered] = ImVec4(0.84f, 0.84f, 0.86f, 1.0f);
+        c[ImGuiCol_ButtonActive] = ImVec4(accent.x, accent.y, accent.z, 0.18f);
         c[ImGuiCol_Header] = ImVec4(accent.x, accent.y, accent.z, 0.12f);
         c[ImGuiCol_HeaderHovered] = ImVec4(accent.x, accent.y, accent.z, 0.20f);
         c[ImGuiCol_HeaderActive] = ImVec4(accent.x, accent.y, accent.z, 0.28f);
@@ -296,7 +296,7 @@ static void ApplyAppleStyle(bool dark = true, bool colorsOnly = false)
     c[ImGuiCol_ChildBg] = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
     c[ImGuiCol_PopupBg] = LarphopAccent::MacCard(true);
     c[ImGuiCol_PopupBg].w = 0.98f;
-    c[ImGuiCol_Border] = line;
+    c[ImGuiCol_Border] = ImVec4(1.0f, 1.0f, 1.0f, 0.14f);
     c[ImGuiCol_BorderShadow] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
 
     c[ImGuiCol_Text] = ink;
@@ -378,13 +378,31 @@ static bool RailEntry(const char* label, bool selected, ImVec2* outMin)
         *outMin = min;
     const bool lightRail = !g_darkTheme;
     const ImU32 text = selected
-        ? (lightRail ? LarphopAccent::Deep() : APPLE_ACCENT)
+        ? (lightRail ? IM_COL32(29, 29, 31, 255) : IM_COL32(255, 255, 255, 255))
         : (lightRail
             ? (hovered ? IM_COL32(29, 29, 31, 255) : IM_COL32(110, 110, 115, 255))
             : (hovered ? IM_COL32(255, 255, 255, 255) : IM_COL32(235, 235, 245, 153)));
 
     if (selected || hovered)
-        draw->AddRectFilled(min, max, LarphopAccent::U32(selected ? 42 : 18), UiScale(7.0f));
+    {
+        const float radius = h * 0.5f;
+        if (lightRail && selected)
+        {
+            draw->AddRectFilled(
+                ImVec2(min.x, min.y + UiScale(1.5f)),
+                ImVec2(max.x, max.y + UiScale(2.5f)),
+                IM_COL32(0, 0, 0, 22),
+                radius);
+            draw->AddRectFilled(min, max, IM_COL32(255, 255, 255, 255), radius);
+        }
+        else
+        {
+            const ImU32 plate = lightRail
+                ? IM_COL32(255, 255, 255, 150)
+                : IM_COL32(255, 255, 255, selected ? 36 : 16);
+            draw->AddRectFilled(min, max, plate, radius);
+        }
+    }
 
     ImFont* font = (selected && g_FontContentBold) ? g_FontContentBold : ImGui::GetFont();
     const float fontSize = ImGui::GetFontSize();
@@ -623,6 +641,20 @@ void Menu::render() {
     const bool light = (ink.x + ink.y + ink.z) < 1.5f;
     const ImU32 edge = light ? LarphopAccent::Deep() : APPLE_ACCENT;
 
+    ImDrawList* shadow = ImGui::GetBackgroundDrawList();
+    const float shellRadius = ImGui::GetStyle().WindowRounding;
+    const int shadowAlpha = light ? 12 : 26;
+    for (int layer = 3; layer >= 1; --layer)
+    {
+        const float grow = UiScale(5.0f) * static_cast<float>(layer);
+        const float drop = UiScale(2.0f) * static_cast<float>(layer);
+        shadow->AddRectFilled(
+            ImVec2(windowPos.x - grow, windowPos.y - grow * 0.35f + drop),
+            ImVec2(windowPos.x + windowSize.x + grow, windowPos.y + windowSize.y + grow * 0.8f + drop),
+            IM_COL32(0, 0, 0, shadowAlpha),
+            shellRadius + grow);
+    }
+
     const float close = UiScale(22.0f);
     const float closeInset = UiScale(22.0f);
     const ImVec2 closeMin(windowPos.x + windowSize.x - close - closeInset, windowPos.y + closeInset);
@@ -635,7 +667,7 @@ void Menu::render() {
         ImGui::SetWindowPos(ImVec2(pos.x + delta.x, pos.y + delta.y));
     }
 
-    ImVec2 contentOrigin(UiScale(8.0f), closeInset);
+    ImVec2 contentOrigin(UiScale(14.0f), closeInset);
     ImGui::SetCursorPos(contentOrigin);
     RenderMenu();
 
@@ -645,6 +677,14 @@ void Menu::render() {
     if (ImGui::IsItemClicked())
         showMenu = false;
     const ImVec2 closeMax(closeMin.x + close, closeMin.y + close);
+    if (closeHovered)
+    {
+        windowDraw->AddCircleFilled(
+            ImVec2((closeMin.x + closeMax.x) * 0.5f, (closeMin.y + closeMax.y) * 0.5f),
+            close * 0.62f,
+            light ? IM_COL32(0, 0, 0, 18) : IM_COL32(255, 255, 255, 28),
+            24);
+    }
     const ImU32 closeInk = closeHovered ? edge : ImGui::GetColorU32(ImGuiCol_TextDisabled);
     windowDraw->AddLine(
         ImVec2(closeMin.x + UiScale(6.0f), closeMin.y + UiScale(6.0f)),
@@ -811,10 +851,30 @@ void Menu::RenderMenu()
     const float railW = UiScale(210.0f);
     const float bodyH = std::max(1.0f, ImGui::GetContentRegionAvail().y);
 
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(16.0f), UiScale(18.0f)));
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(UiScale(6.0f), UiScale(2.0f)));
-    ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
-    ImGui::BeginChild("##rail", ImVec2(railW, bodyH), ImGuiChildFlags_AlwaysUseWindowPadding, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    const ImVec2 railOrigin = ImGui::GetCursorScreenPos();
+    if (!g_darkTheme)
+    {
+        ImGui::GetWindowDrawList()->AddRectFilled(
+            ImVec2(railOrigin.x, railOrigin.y + UiScale(6.0f)),
+            ImVec2(railOrigin.x + railW, railOrigin.y + bodyH + UiScale(8.0f)),
+            IM_COL32(0, 0, 0, 16),
+            UiScale(22.0f));
+    }
+
+    const ImVec4 sideFill = g_darkTheme
+        ? ImVec4(1.0f, 1.0f, 1.0f, 0.045f)
+        : ImVec4(1.0f, 1.0f, 1.0f, 0.72f);
+    const ImVec4 sideBorder = g_darkTheme
+        ? ImVec4(1.0f, 1.0f, 1.0f, 0.14f)
+        : ImVec4(1.0f, 1.0f, 1.0f, 0.90f);
+
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(12.0f), UiScale(14.0f)));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(UiScale(6.0f), UiScale(4.0f)));
+    ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, UiScale(22.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_ChildBorderSize, 1.0f);
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, sideFill);
+    ImGui::PushStyleColor(ImGuiCol_Border, sideBorder);
+    ImGui::BeginChild("##rail", ImVec2(railW, bodyH), ImGuiChildFlags_AlwaysUseWindowPadding | ImGuiChildFlags_Borders, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
 
     if (g_FontContentBold)
         ImGui::PushFont(g_FontContentBold);
@@ -979,13 +1039,14 @@ void Menu::RenderMenu()
     ImGui::Dummy(ImVec2(1.0f, 1.0f));
 
     ImGui::EndChild();
+    if (!g_darkTheme)
     {
         const ImVec2 railMin = ImGui::GetItemRectMin();
         const ImVec2 railMax = ImGui::GetItemRectMax();
-        LarphopAccent::DrawColumnFrame(ImGui::GetWindowDrawList(), railMin, railMax, UiScale(16.0f));
+        ImGui::GetWindowDrawList()->AddRect(railMin, railMax, IM_COL32(0, 0, 0, 22), UiScale(22.0f), 0, 1.0f);
     }
-    ImGui::PopStyleColor();
-    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor(2);
+    ImGui::PopStyleVar(4);
 
     ImGui::SameLine(0.0f, UiScale(18.0f));
     const float stageDrop = UiScale(30.0f);
@@ -1281,16 +1342,29 @@ void RenderMediaWindow() {
                 glass = std::clamp(stored, 0.20f, 1.0f);
         }
     }
-    const ImVec4 glassBg(0.06f, 0.06f, 0.07f, glass);
+    const ImVec4 glassBg = g_darkTheme
+        ? ImVec4(0.11f, 0.11f, 0.12f, glass)
+        : ImVec4(1.0f, 1.0f, 1.0f, std::max(glass, 0.78f));
+    const ImVec4 glassEdge = g_darkTheme
+        ? ImVec4(1.0f, 1.0f, 1.0f, 0.14f)
+        : ImVec4(0.0f, 0.0f, 0.0f, 0.08f);
 
     char titleId[96];
     snprintf(titleId, sizeof(titleId), "%s###acord_player", Tr("Медиаплеер", "Media player"));
+    const bool arm = MediaWindow::alt_held();
+    ImGuiWindowFlags playerFlags =
+        ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar |
+        ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
+    if (!arm)
+        playerFlags |= ImGuiWindowFlags_NoMouseInputs;
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padX, padY));
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 14.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 20.f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.f);
     ImGui::PushStyleColor(ImGuiCol_WindowBg, glassBg);
-    ImGui::Begin(titleId, &open, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
-    ImGui::PopStyleColor();
-    ImGui::PopStyleVar(2);
+    ImGui::PushStyleColor(ImGuiCol_Border, glassEdge);
+    ImGui::Begin(titleId, &open, playerFlags);
+    ImGui::PopStyleColor(2);
+    ImGui::PopStyleVar(3);
 
     const ImVec2 pos = ImGui::GetWindowPos();
     const ImVec2 size = ImGui::GetWindowSize();
@@ -1322,14 +1396,21 @@ void RenderMediaWindow() {
     static bool volumeDrag = false;
     static bool glassDrag = false;
     static bool dropShown = false;
-    const bool overDrop = dropShown
+    const bool overDrop = arm && dropShown
         && mouse.x >= pos.x && mouse.x < pos.x + size.x
         && mouse.y >= pos.y + size.y - 1.f
         && mouse.y < pos.y + size.y + dropGap + dropH;
-    const bool hovered = ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
+    if (!arm)
+    {
+        volumeDrag = false;
+        glassDrag = false;
+    }
+    const bool hovered = arm && ImGui::IsWindowHovered(ImGuiHoveredFlags_RootAndChildWindows | ImGuiHoveredFlags_AllowWhenBlockedByActiveItem);
     const bool down = ImGui::IsMouseDown(ImGuiMouseButton_Left) || ImGui::IsMouseDown(ImGuiMouseButton_Right);
     static bool latched = false;
-    if (hovered || overDrop || volumeDrag || glassDrag)
+    if (!arm)
+        latched = false;
+    else if (hovered || overDrop || volumeDrag || glassDrag)
         latched = true;
     else if (!down)
         latched = false;
@@ -1351,7 +1432,8 @@ void RenderMediaWindow() {
         return std::string("...");
     };
     auto ink = [&](ImFont* font, float fontSize, ImVec2 at, ImU32 col, const char* text) {
-        dl->AddText(font, fontSize, ImVec2(at.x + 1.f, at.y + 1.f), IM_COL32(0, 0, 0, 200), text);
+        if (g_darkTheme)
+            dl->AddText(font, fontSize, ImVec2(at.x + 1.f, at.y + 1.f), IM_COL32(0, 0, 0, 160), text);
         dl->AddText(font, fontSize, at, col, text);
     };
 
@@ -1360,7 +1442,7 @@ void RenderMediaWindow() {
     const ImVec2 c0(artX, artY);
     const ImVec2 c1(artX + artW, artY + artH);
     const float artRound = std::clamp(artH * 0.22f, 4.f, 12.f);
-    dl->AddRectFilled(c0, c1, IM_COL32(255, 255, 255, 24), artRound);
+    dl->AddRectFilled(c0, c1, g_darkTheme ? IM_COL32(255, 255, 255, 24) : IM_COL32(0, 0, 0, 10), artRound);
     if (info.session && g_cover.srv)
     {
         dl->AddImageRounded(
@@ -1388,8 +1470,8 @@ void RenderMediaWindow() {
     const float artistSize = body->LegacySize * 0.86f;
     const float blockH = titleSize + 1.f + artistSize + 8.f + 3.f;
     const float titleY = pos.y + std::max(padY, (size.y - blockH) * 0.5f);
-    ink(bold, titleSize, ImVec2(textX, titleY), IM_COL32(255, 255, 255, 255), shownTitle.c_str());
-    ink(body, artistSize, ImVec2(textX, titleY + titleSize + 1.f), IM_COL32(255, 255, 255, 185), shownArtist.c_str());
+    ink(bold, titleSize, ImVec2(textX, titleY), g_darkTheme ? IM_COL32(255, 255, 255, 255) : IM_COL32(29, 29, 31, 255), shownTitle.c_str());
+    ink(body, artistSize, ImVec2(textX, titleY + titleSize + 1.f), g_darkTheme ? IM_COL32(235, 235, 245, 150) : IM_COL32(60, 60, 67, 180), shownArtist.c_str());
 
     ImGui::SetCursorScreenPos(ImVec2(textX, titleY));
     ImGui::InvisibleButton("##music_hit", ImVec2(textW, titleSize + body->LegacySize));
@@ -1406,7 +1488,9 @@ void RenderMediaWindow() {
     ImGui::InvisibleButton("##PlayerSeek", ImVec2(textW, lineH + 12.f));
     static bool dragging = false;
     static float dragFrac = 0.f;
-    if (info.session && info.can_seek && info.duration > 0.0)
+    if (!arm)
+        dragging = false;
+    else if (info.session && info.can_seek && info.duration > 0.0)
     {
         if (ImGui::IsItemActivated())
             dragging = true;
@@ -1423,7 +1507,7 @@ void RenderMediaWindow() {
     }
     else
         dragging = false;
-    dl->AddRectFilled(b0, ImVec2(b0.x + textW, b0.y + lineH), IM_COL32(255, 255, 255, 40), lineH);
+    dl->AddRectFilled(b0, ImVec2(b0.x + textW, b0.y + lineH), g_darkTheme ? IM_COL32(255, 255, 255, 36) : IM_COL32(0, 0, 0, 28), lineH);
     if (frac > 0.f)
         dl->AddRectFilled(b0, ImVec2(b0.x + textW * frac, b0.y + lineH), APPLE_ACCENT, lineH);
 
@@ -1450,8 +1534,14 @@ void RenderMediaWindow() {
             ImGui::SetTooltip("%s", MediaKeyName(bound));
         ImDrawList* mark = ImGui::GetWindowDrawList();
         const ImVec2 center(origin.x + btn * 0.5f, origin.y + btn * 0.5f);
-        mark->AddCircleFilled(center, btn * 0.5f, IM_COL32(20, 20, 22, enabled ? 210 : 120), 24);
-        mark->AddCircle(center, btn * 0.5f, IM_COL32(255, 255, 255, enabled ? 90 : 36), 24, 1.f);
+        const ImU32 fill = enabled
+            ? (g_darkTheme ? IM_COL32(255, 255, 255, 22) : IM_COL32(0, 0, 0, 10))
+            : (g_darkTheme ? IM_COL32(255, 255, 255, 10) : IM_COL32(0, 0, 0, 5));
+        const ImU32 ring = g_darkTheme
+            ? IM_COL32(255, 255, 255, enabled ? 36 : 16)
+            : IM_COL32(0, 0, 0, enabled ? 16 : 8);
+        mark->AddCircleFilled(center, btn * 0.5f, fill, 24);
+        mark->AddCircle(center, btn * 0.5f, ring, 24, 1.f);
         glyph(mark, center);
         if (pressed)
         {
@@ -1469,7 +1559,7 @@ void RenderMediaWindow() {
     };
 
     const float btnY = pos.y + (size.y - btn) * 0.5f;
-    const ImU32 glyph = IM_COL32(255, 255, 255, 245);
+    const ImU32 glyph = g_darkTheme ? IM_COL32(255, 255, 255, 235) : IM_COL32(29, 29, 31, 220);
     ImGui::SetCursorScreenPos(ImVec2(btnX, btnY));
     roundButton("prev", 1, info.session && info.can_prev, [&](ImDrawList* mark, ImVec2 center) {
         const float s = btn * 0.20f;
@@ -1501,8 +1591,8 @@ void RenderMediaWindow() {
             ui::media::command(ui::media::Command::Repeat);
         const bool on = info.session && info.repeat != ui::media::Repeat::None;
         const ImVec2 center(origin.x + btn * 0.5f, origin.y + btn * 0.5f);
-        dl->AddCircleFilled(center, btn * 0.5f, on ? APPLE_ACCENT_FILL : IM_COL32(20, 20, 22, 210), 24);
-        dl->AddCircle(center, btn * 0.5f, on ? APPLE_ACCENT : IM_COL32(255, 255, 255, 90), 24, 1.f);
+        dl->AddCircleFilled(center, btn * 0.5f, on ? APPLE_ACCENT_FILL : (g_darkTheme ? IM_COL32(255, 255, 255, 22) : IM_COL32(0, 0, 0, 10)), 24);
+        dl->AddCircle(center, btn * 0.5f, on ? APPLE_ACCENT : (g_darkTheme ? IM_COL32(255, 255, 255, 36) : IM_COL32(0, 0, 0, 16)), 24, 1.f);
         dl->PathArcTo(center, btn * 0.22f, 0.6f, 5.4f, 18);
         dl->PathStroke(glyph, 0, 1.3f);
         dl->AddTriangleFilled(
@@ -1515,7 +1605,7 @@ void RenderMediaWindow() {
     }
 
     const ImVec2 grip(pos.x + size.x - 6.f, pos.y + size.y - 6.f);
-    const ImU32 gripCol = IM_COL32(255, 255, 255, 110);
+    const ImU32 gripCol = g_darkTheme ? IM_COL32(255, 255, 255, 80) : IM_COL32(0, 0, 0, 45);
     dl->AddLine(ImVec2(grip.x - 8.f, grip.y), grip, gripCol, 1.3f);
     dl->AddLine(ImVec2(grip.x - 4.f, grip.y), ImVec2(grip.x, grip.y - 4.f), gripCol, 1.3f);
     dl->AddLine(ImVec2(grip.x, grip.y - 8.f), grip, gripCol, 1.3f);
@@ -1523,6 +1613,12 @@ void RenderMediaWindow() {
     bool picking = false;
     if (ImGui::BeginPopup("##music_pick"))
     {
+        if (!arm)
+        {
+            ImGui::CloseCurrentPopup();
+        }
+        else
+        {
         picking = true;
         const std::vector<ui::media::Source> music = ui::media::sources();
         const std::string picked = ui::media::chosen_source();
@@ -1539,6 +1635,7 @@ void RenderMediaWindow() {
                 ui::media::choose_source(src.id);
             ImGui::PopID();
         }
+        }
         ImGui::EndPopup();
     }
 
@@ -1546,7 +1643,7 @@ void RenderMediaWindow() {
 
     ImGui::End();
 
-    const bool showDrop = open && !picking && (hovered || overDrop || volumeDrag || glassDrag);
+    const bool showDrop = open && arm && !picking && (hovered || overDrop || volumeDrag || glassDrag);
     dropShown = showDrop;
     if (showDrop)
         MediaWindow::set_rect(pos.x, pos.y, size.x, size.y + dropGap + dropH);
@@ -1556,10 +1653,10 @@ void RenderMediaWindow() {
         ImGui::SetNextWindowPos(ImVec2(pos.x, pos.y + size.y + dropGap), ImGuiCond_Always);
         ImGui::SetNextWindowSize(ImVec2(size.x, dropH), ImGuiCond_Always);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(12.f, 10.f));
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 12.f);
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 16.f);
         ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.f);
-        ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.06f, 0.06f, 0.07f, glass));
-        ImGui::PushStyleColor(ImGuiCol_Border, ImVec4(1.f, 1.f, 1.f, std::clamp(glass * 0.40f, 0.04f, 0.20f)));
+        ImGui::PushStyleColor(ImGuiCol_WindowBg, glassBg);
+        ImGui::PushStyleColor(ImGuiCol_Border, glassEdge);
         ImGui::Begin("###acord_player_drop", nullptr,
             ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
             ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse |
@@ -1579,7 +1676,7 @@ void RenderMediaWindow() {
             ImDrawList* mark = ImGui::GetWindowDrawList();
             const ImVec2 labelSize = ImGui::CalcTextSize(label);
             const float hitH = 22.f;
-            mark->AddText(ImVec2(origin.x, y + (hitH - labelSize.y) * 0.5f), IM_COL32(255, 255, 255, enabled ? 230 : 110), label);
+            mark->AddText(ImVec2(origin.x, y + (hitH - labelSize.y) * 0.5f), g_darkTheme ? IM_COL32(255, 255, 255, enabled ? 230 : 110) : IM_COL32(29, 29, 31, enabled ? 230 : 110), label);
             const ImVec2 hit(origin.x + labelW + 10.f, y);
             ImGui::SetCursorScreenPos(hit);
             ImGui::PushID(id);
@@ -1604,13 +1701,20 @@ void RenderMediaWindow() {
             const float cx = hit.x + knobR + clamped * (pillW - knobR * 2.f);
             const ImVec2 trackMin(hit.x, cy - trackH * 0.5f);
             const ImVec2 trackMax(hit.x + pillW, cy + trackH * 0.5f);
-            const ImU32 white = IM_COL32(244, 244, 246, enabled ? 255 : 140);
-            mark->AddRectFilled(trackMin, trackMax, IM_COL32(16, 16, 18, 255), trackH * 0.5f);
+            const ImU32 trackBg = g_darkTheme ? IM_COL32(255, 255, 255, 28) : IM_COL32(0, 0, 0, 16);
+            const ImU32 trackFill = g_darkTheme
+                ? IM_COL32(244, 244, 246, enabled ? 255 : 140)
+                : LarphopAccent::U32(enabled ? 255 : 120);
+            const ImU32 knobFill = IM_COL32(255, 255, 255, 255);
+            const ImU32 knobRing = g_darkTheme
+                ? IM_COL32(255, 255, 255, enabled ? 90 : 40)
+                : IM_COL32(0, 0, 0, enabled ? 35 : 18);
+            mark->AddRectFilled(trackMin, trackMax, trackBg, trackH * 0.5f);
             mark->PushClipRect(trackMin, ImVec2(cx, trackMax.y), true);
-            mark->AddRectFilled(trackMin, trackMax, white, trackH * 0.5f);
+            mark->AddRectFilled(trackMin, trackMax, trackFill, trackH * 0.5f);
             mark->PopClipRect();
-            mark->AddCircleFilled(ImVec2(cx, cy), knobR, IM_COL32(10, 10, 12, 255), 24);
-            mark->AddCircle(ImVec2(cx, cy), knobR, IM_COL32(255, 255, 255, enabled ? 235 : 120), 24, 1.5f);
+            mark->AddCircleFilled(ImVec2(cx, cy), knobR, knobFill, 24);
+            mark->AddCircle(ImVec2(cx, cy), knobR, knobRing, 24, 1.25f);
             ImGui::PopID();
             return changed;
         };

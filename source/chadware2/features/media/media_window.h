@@ -1,8 +1,9 @@
-#pragma once
 // Floating media window. Hooks and WndProc read this without pulling ImGui.
-// `capture` means the cursor is over the window or a drag/resize is in progress.
-// Holding Alt frees the cursor even before the first hover: CS2's relative mouse
-// mode pins it to the center, so a hover cannot start otherwise.
+// The player draws whenever it is enabled, but the pointer reaches it only
+// while Alt is held. CS2's buy menu is a free cursor over the same pixels;
+// without this gate a click meant for a weapon lands on the player instead.
+// Alt also drops relative mouse the same frame the key goes down, because
+// CS2 pins the cursor to the center and a hover cannot start otherwise.
 #include <Windows.h>
 #include <atomic>
 
@@ -37,15 +38,13 @@ inline bool hit(float px, float py)
     return W > 1.f && H > 1.f && px >= X && py >= Y && px < X + W && py < Y + H;
 }
 
-// Menu-closed cursor unlock. Alt is checked here so the lock drops the same
-// frame the key goes down, before the render thread has seen a hover.
+// Menu-closed cursor unlock. Alt alone. A latched hover used to keep the
+// cursor free after the key came up, and the next buy click was swallowed.
 inline bool wants_cursor()
 {
     if (!enabled.load(std::memory_order_relaxed))
         return false;
-    if (alt_held())
-        return true;
-    return capture.load(std::memory_order_relaxed);
+    return alt_held();
 }
 
 } // namespace MediaWindow

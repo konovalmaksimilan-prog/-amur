@@ -25,9 +25,9 @@ inline float UiScale(float v) { return v * g_UiScale; }
 
 // Soft glass, not a theme. Loading a config must not replace these.
 constexpr float kMenuGlassWindow = 0.90f;
-constexpr float kMenuGlassCard = 0.96f;
+constexpr float kMenuGlassCard = 0.98f;
 constexpr float kMenuGlassRail = 0.92f;
-constexpr float kMenuGlassWindowLight = 0.96f;
+constexpr float kMenuGlassWindowLight = 0.94f;
 constexpr float kMenuGlassCardLight = 1.0f;
 
 enum MenuTab
@@ -209,12 +209,10 @@ inline void RenderSubTabSelector(const char* id, std::span<const char* const> ta
 
     selectedTab = std::clamp(selectedTab, 0, static_cast<int>(tabs.size()) - 1);
 
-    const ImVec4 ink = ImGui::GetStyleColorVec4(ImGuiCol_Text);
-    const bool light = (ink.x + ink.y + ink.z) < 1.5f;
-    const ImU32 accent = light ? LarphopAccent::Deep() : LarphopAccent::Lift();
+    const ImU32 accent = LarphopAccent::U32();
     const ImU32 quiet = ImGui::GetColorU32(ImGuiCol_TextDisabled);
     const ImU32 text = ImGui::GetColorU32(ImGuiCol_Text);
-    const ImU32 rule = light ? LarphopAccent::Deep(48) : LarphopAccent::Lift(42);
+    const ImU32 rule = ImGui::GetColorU32(ImGuiCol_Separator);
 
     ImGui::PushID(id);
     const ImVec2 origin = ImGui::GetCursorScreenPos();
@@ -299,12 +297,12 @@ namespace MenuUI
         const ImVec4 cardBg = LarphopAccent::MacCard(dark);
         const ImVec4 glassCard(
             cardBg.x, cardBg.y, cardBg.z, light ? kMenuGlassCardLight : kMenuGlassCard);
-        const ImVec4 borderCol = light ? ImVec4(0.0f, 0.0f, 0.0f, 0.20f) : LarphopAccent::MacSeparator(dark);
+        const ImVec4 borderCol = light ? ImVec4(0.0f, 0.0f, 0.0f, 0.08f) : ImVec4(1.0f, 1.0f, 1.0f, 0.08f);
 
         ImGui::PushStyleColor(ImGuiCol_ChildBg, glassCard);
         ImGui::PushStyleColor(ImGuiCol_Border, borderCol);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(16.0f), UiScale(14.0f)));
-        ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, UiScale(10.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(18.0f), UiScale(14.0f)));
+        ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, UiScale(16.0f));
         ImGui::PushStyleVar(ImGuiStyleVar_ChildBorderSize, 1.0f);
 
         const bool visible = ImGui::BeginChild(id, ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY, ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
@@ -345,12 +343,12 @@ namespace MenuUI
         const ImVec4 cardBg = LarphopAccent::MacCard(dark);
         const ImVec4 glassCard(
             cardBg.x, cardBg.y, cardBg.z, light ? kMenuGlassCardLight : kMenuGlassCard);
-        const ImVec4 borderCol = light ? ImVec4(0.0f, 0.0f, 0.0f, 0.20f) : LarphopAccent::MacSeparator(dark);
+        const ImVec4 borderCol = light ? ImVec4(0.0f, 0.0f, 0.0f, 0.08f) : ImVec4(1.0f, 1.0f, 1.0f, 0.08f);
 
         ImGui::PushStyleColor(ImGuiCol_ChildBg, glassCard);
         ImGui::PushStyleColor(ImGuiCol_Border, borderCol);
-        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(16.0f), UiScale(14.0f)));
-        ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, UiScale(10.0f));
+        ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(UiScale(18.0f), UiScale(14.0f)));
+        ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, UiScale(16.0f));
         ImGui::PushStyleVar(ImGuiStyleVar_ChildBorderSize, 1.0f);
 
         const bool visible = ImGui::BeginChild(id, size, ImGuiChildFlags_Borders, flags);
@@ -461,8 +459,8 @@ namespace MenuUI
 
         const ImVec4 ink = ImGui::GetStyleColorVec4(ImGuiCol_Text);
         const bool light = (ink.x + ink.y + ink.z) < 1.5f;
-        const ImU32 off = light ? IM_COL32(188, 188, 196, 255) : IM_COL32(255, 255, 255, 36);
-        const ImU32 on = light ? LarphopAccent::Deep() : LarphopAccent::U32();
+        const ImU32 off = light ? IM_COL32(229, 229, 234, 255) : IM_COL32(255, 255, 255, 36);
+        const ImU32 on = LarphopAccent::U32();
         ImDrawList* draw = ImGui::GetWindowDrawList();
         draw->AddRectFilled(origin, ImVec2(origin.x + width, origin.y + height), off, height * 0.5f);
         if (shown > 0.01f)
